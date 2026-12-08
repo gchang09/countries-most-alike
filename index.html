@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Countries Are Most Alike — and Who Decides?</title>
+<style>
+  :root {
+    --ink: #191919;
+    --muted: #5c5c5c;
+    --line: #e3e3e3;
+    --soft: #f6f5f2;
+    --blue: #257de0;
+    --orange: #f47230;
+    --aqua: #00b894;
+    --accent: #1b64be;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  header {
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+    padding: 64px 24px 48px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 12px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 5vw, 46px); line-height: 1.15; margin: 0 0 16px; font-weight: 600;
+  }
+  .lede { font-size: 19px; color: #333; max-width: 680px; margin: 0; }
+  nav { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; }
+  nav a { color: var(--accent); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  main { padding: 24px; }
+  main.wrap { max-width: 908px; }
+  section { padding: 36px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: 0; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px; margin: 0 0 14px; font-weight: 600;
+  }
+  h3 { font-size: 18px; margin: 24px 0 6px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px; margin: 22px 0 8px;
+  }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; background: #fff; }
+  .stat .num { font-family: Georgia, serif; font-size: 34px; font-weight: 600; line-height: 1.1; }
+  .stat .lab { font-size: 14px; color: var(--muted); margin-top: 6px; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 8px; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; background: var(--soft); }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .bar { display: inline-block; height: 10px; border-radius: 3px; background: var(--blue); vertical-align: middle; margin-right: 8px; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+  .group { border-radius: 10px; padding: 16px 18px; border: 1px solid var(--line); }
+  .group h3 { margin-top: 0; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .group p { font-size: 15px; margin: 0; }
+  ul { padding-left: 22px; margin: 0 0 14px; }
+  li { margin-bottom: 6px; }
+  .callout { background: var(--soft); border-left: 4px solid var(--accent); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 24px 48px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 600px) { body { font-size: 16px; } header { padding: 44px 20px 36px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">ECON 3015A Final Project · Grace Chang · Cal Poly · Fall 2026</p>
+    <h1>Which Countries Are Most Alike — and Who Decides?</h1>
+    <p class="lede">I grouped 156 countries using data from the World Happiness Report, then changed one analyst choice at a time to see how much the groups moved. The biggest change came from deciding which indicators count as "similar."</p>
+    <nav>
+      <a href="#question">Question</a>
+      <a href="#data">Data &amp; method</a>
+      <a href="#baseline">Baseline</a>
+      <a href="#extension">Extension</a>
+      <a href="#choices">What matters most</a>
+      <a href="#validation">Validation</a>
+      <a href="#limits">Limitations</a>
+      <a href="#files">Files</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="question">
+  <h2>The question</h2>
+  <p>Countries usually get sorted with labels like developed or developing, rich or poor. Those labels miss a lot. Two countries can have similar incomes but be very different in health, social support, freedom or trust in government.</p>
+  <p>Governments and international organizations compare countries when they decide on policies and where help is needed, and companies compare them when they pick which markets to enter. If a comparison is based on limited information, it can lead to the wrong conclusion. So I asked: <strong>which countries are most alike, and how much does the answer depend on the analyst's choices?</strong></p>
+</section>
+
+<section id="data">
+  <h2>Data and method</h2>
+  <p><strong>Data.</strong> The 2019 World Happiness Report: 156 countries and six indicators (GDP per capita, social support, healthy life expectancy, freedom to make life choices, generosity and perceptions of corruption). Each number is the report's estimate of how much that factor adds to a country's happiness score, not a raw measurement in dollars or years.</p>
+  <p><strong>Method.</strong> I standardized the indicators and used K-Means clustering, which puts each country in the group whose center it's closest to. I left the happiness score out of the inputs so I could compare happiness across groups afterward.</p>
+  <p><strong>What I built on.</strong> The data and the 3-cluster baseline come from the <a href="https://github.com/khadijja1/world-happiness-segmentation">world-happiness-segmentation</a> project. The modifications, extension, validation checks, figures and interpretation are my own work.</p>
+</section>
+
+<section id="baseline">
+  <h2>Baseline: three groups</h2>
+  <p>With all six indicators and three clusters, the model finds a clear high, middle and low group. Happiness wasn't an input, but average happiness still lines up with the groups.</p>
+  <div class="groups">
+    <div class="group">
+      <h3><span class="dot" style="background:var(--aqua)"></span>28 countries · avg. score 6.73</h3>
+      <p>The Nordics, most of Western Europe, Canada, the US, Australia and New Zealand. Highest on all six indicators, especially trust.</p>
+    </div>
+    <div class="group">
+      <h3><span class="dot" style="background:var(--orange)"></span>82 countries · avg. score 5.60</h3>
+      <p>Mostly Latin America, Eastern and Southern Europe, the Middle East and parts of Asia. Income near the top group, but much lower freedom and trust.</p>
+    </div>
+    <div class="group">
+      <h3><span class="dot" style="background:var(--blue)"></span>46 countries · avg. score 4.26</h3>
+      <p>Mostly Sub-Saharan Africa and South Asia, with the lowest GDP and healthy life expectancy.</p>
+    </div>
+  </div>
+  <figure>
+    <img src="figures/fig1_baseline_profiles.png" alt="Grouped bar chart of each baseline group's average z-score on the six indicators. The 28-country group is above average on everything; the 46-country group is far below average on GDP, social support and health.">
+    <figcaption>Figure 1. How far each baseline group sits from the world average on each indicator, in standard deviations.</figcaption>
+  </figure>
+</section>
+
+<section id="extension">
+  <h2>Extension: who decides which indicators count?</h2>
+  <p>Dropping GDP alone barely changed the groups (only 8 countries moved), because health and social support move with GDP. So I split the indicators into two definitions of "similar" that a real analyst might choose:</p>
+  <ul>
+    <li><strong>Economic + health:</strong> GDP per capita and healthy life expectancy</li>
+    <li><strong>Social + institutional:</strong> social support, freedom, generosity and trust (perceptions of corruption)</li>
+  </ul>
+  <p>Everything else stayed the same. To compare them, I named each group Lower, Middle or Higher by its average happiness score.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="num">0.22</div><div class="lab">agreement between the two definitions (Adjusted Rand Index; 1 = identical)</div></div>
+    <div class="stat"><div class="num">59 of 156</div><div class="lab">countries change level depending on the definition</div></div>
+    <div class="stat"><div class="num">92 of 156</div><div class="lab">countries keep the same level under all three definitions</div></div>
+  </div>
+
+  <figure>
+    <img src="figures/fig2_three_definitions.png" alt="Three scatter plots of the same 156 countries, with GDP per capita on the x-axis and trust on the y-axis, colored by group under all six indicators, economic plus health, and social plus institutional. France and Japan are Higher under economic plus health but Middle under social plus institutional; Myanmar and Rwanda move up to Higher under social plus institutional.">
+    <figcaption>Figure 2. Each country is plotted by GDP per capita (across) and trust (up), in the same spot in every panel. Only its group, shown by color and shape, changes.</figcaption>
+  </figure>
+
+  <h3>Who moves</h3>
+  <ul>
+    <li><strong>Rich but lower trust:</strong> 31 countries, including France, Italy, Spain, Japan and the US, are Higher on economics and health but only Middle on social and institutional measures.</li>
+    <li><strong>Not rich, but strong on generosity, freedom or trust:</strong> Myanmar, Indonesia, Bhutan, Uzbekistan, Laos, Somalia and Rwanda move up to Higher on social and institutional measures.</li>
+    <li><strong>Middle income, weaker social conditions:</strong> Iraq, Iran, Egypt, Lebanon, Georgia, Morocco and Algeria are Middle on economics but Lower on social measures.</li>
+  </ul>
+
+  <h3>Which definition tracks happiness?</h3>
+  <p>The economic + health groups separate happiness best: 65% of the variation in happiness scores falls between those groups, compared with 58% for all six indicators and 43% for social + institutional. That doesn't make it the "right" definition. Each one answers a different question about what makes countries alike.</p>
+</section>
+
+<section id="choices">
+  <h2>Which analyst choice matters most?</h2>
+  <p>I compared every version with the baseline using the Adjusted Rand Index, where 1 means identical groups. Lower means the choice changed the groups more.</p>
+  <table>
+    <thead><tr><th>Choice I changed</th><th>Agreement</th></tr></thead>
+    <tbody>
+      <tr><td>Economic + health only vs. social + institutional only</td><td class="n"><span class="bar" style="width:22px"></span>0.22</td></tr>
+      <tr><td>Economic + health only (vs. baseline)</td><td class="n"><span class="bar" style="width:43px"></span>0.43</td></tr>
+      <tr><td>Social + institutional only (vs. baseline)</td><td class="n"><span class="bar" style="width:47px"></span>0.47</td></tr>
+      <tr><td>No scaling (vs. baseline)</td><td class="n"><span class="bar" style="width:55px"></span>0.55</td></tr>
+      <tr><td>Four clusters instead of three (vs. baseline)</td><td class="n"><span class="bar" style="width:71px"></span>0.71</td></tr>
+      <tr><td>Remove GDP only (vs. baseline)</td><td class="n"><span class="bar" style="width:84px"></span>0.84</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p><strong>Answer:</strong> Which countries count as "most alike" depends a lot on the analyst, and choosing the indicators matters most. Some countries are stable: 20 are Higher and 31 are Lower under every definition. The middle is where "who decides" matters, and that has real effects. A development agency and a governance-focused analyst would pick different "peer countries" for Myanmar or Rwanda, and a company could get a different shortlist of markets similar to Germany depending on whether it looks at income or at trust.</p>
+  </div>
+</section>
+
+<section id="validation">
+  <h2>Validation</h2>
+  <ul>
+    <li><strong>No missing data</strong> in any of the 156 countries. Six countries have an exact 0 on one indicator, which means "lowest in the data," not a true zero.</li>
+    <li><strong>Random starts don't change the results.</strong> The baseline, no-GDP and economic + health models give identical groups across 10 random seeds. The four-cluster model is less stable, so I treat its exact membership as less certain.</li>
+    <li><strong>The program does what K-Means should.</strong> I checked by hand that every country is assigned to its nearest group center.</li>
+    <li><strong>The main result holds with four clusters,</strong> where the two definitions agree even less (0.16).</li>
+  </ul>
+  <p>These checks show the program is reliable. They can't show that any grouping is "correct," because clustering has no right answer to check against.</p>
+</section>
+
+<section id="limits">
+  <h2>Limitations and next steps</h2>
+  <ul>
+    <li>One year of data (2019). Groups could look different in other years.</li>
+    <li>The indicators are the report's modeled contributions to happiness, not raw measurements.</li>
+    <li>Standardizing gives every indicator equal weight, which is a choice too.</li>
+    <li>K-Means forces every country into one group, even countries sitting between two. Silhouette scores (0.30–0.48) show the boundaries are fuzzy.</li>
+    <li>The results show association, not cause. They don't show that raising GDP would make a country happier.</li>
+  </ul>
+  <p><strong>Next steps:</strong> repeat the analysis across several years, use raw indicators like GDP in dollars and life expectancy in years, and try a Gaussian mixture model, which gives countries near a boundary a probability of belonging to each group.</p>
+</section>
+
+<section id="files">
+  <h2>Files and sources</h2>
+  <ul>
+    <li><a href="Final_Countries_Most_Alike.ipynb">Final notebook (.ipynb)</a>: full code, results, validation and logs</li>
+    <li><a href="world_happiness_data.csv">Dataset (.csv)</a>: put it in the same folder as the notebook to run it</li>
+    <li>Original project: <a href="https://github.com/khadijja1/world-happiness-segmentation">khadijja1/world-happiness-segmentation</a></li>
+    <li>Data source: <a href="https://worldhappiness.report/ed/2019/">World Happiness Report 2019</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Grace Chang · ECON 3015A Programming for Economics &amp; Analytics · Cal Poly San Luis Obispo · December 2026</div>
+</footer>
+
+</body>
+</html>
